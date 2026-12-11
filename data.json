@@ -283,7 +283,13 @@
         "REST APIs"
       ],
       "links": [],
-      "media": []
+      "media": [
+        {
+          "type": "video",
+          "url": "assets/videos/learnify_university_walkthrough.mp4",
+          "poster": "assets/videos/learnify_university_walkthrough_poster.jpg"
+        }
+      ]
     },
     {
       "name": "Tayser App",
