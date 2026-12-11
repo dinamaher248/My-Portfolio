@@ -194,6 +194,21 @@
           "poster": "assets/videos/tawseela_pro_demo_poster.jpg"
         },
         {
+          "type": "video",
+          "url": "assets/videos/tawseela_pro_captain_walkthrough.mp4",
+          "poster": "assets/videos/tawseela_pro_captain_walkthrough_poster.jpg"
+        },
+        {
+          "type": "video",
+          "url": "assets/videos/tawseela_pro_customer_ride_walkthrough.mp4",
+          "poster": "assets/videos/tawseela_pro_customer_ride_walkthrough_poster.jpg"
+        },
+        {
+          "type": "video",
+          "url": "assets/videos/tawseela_pro_customer_services_walkthrough.mp4",
+          "poster": "assets/videos/tawseela_pro_customer_services_walkthrough_poster.jpg"
+        },
+        {
           "type": "screenshot",
           "url": "assets/screenshots/tawseela_pro_customer.png"
         },
