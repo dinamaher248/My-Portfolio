@@ -402,6 +402,11 @@
       ],
       "media": [
         {
+          "type": "video",
+          "url": "assets/videos/crates_management_walkthrough.mp4",
+          "poster": "assets/videos/crates_management_walkthrough_poster.jpg"
+        },
+        {
           "type": "screenshot",
           "url": "assets/covers/DesktopApp.png"
         },
