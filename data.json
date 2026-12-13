@@ -153,7 +153,13 @@
         "Firebase"
       ],
       "links": [],
-      "media": []
+      "media": [
+        {
+          "type": "video",
+          "url": "assets/videos/ridewise_demo.mp4",
+          "poster": "assets/videos/ridewise_demo_poster.jpg"
+        }
+      ]
     },
     {
       "name": "Tawseela Pro",
