@@ -246,10 +246,23 @@ function hideTerminal() {
 }
 
 // Terminal commands
+// Projects and contact are read from the loaded portfolio data so the terminal
+// always matches the rest of the page. The literals are the fallback used before
+// data.json has loaded.
 const terminalCommands = {
   skills: () => 'Flutter, Dart, Firebase, Bloc, Provider, Riverpod, Clean Architecture, MVVM, OOP, SOLID Principles',
-  projects: () => 'Imtyaze, Tadabar, Kidglish, Lifeline, Bank Dash',
-  contact: () => 'Email: mohamedrashadhyg@gmail.com | Phone: +20 155 576 1846',
+  projects: () => {
+    const loaded = (window.portfolioData && window.portfolioData.projects) || [];
+    const names = loaded.length
+      ? loaded.map(p => p.name)
+      : ['RideWise', 'Tawseela Pro', 'InDriver', 'Learnify University', 'Tayser App', 'Skin Scan', 'Market E-commerce', 'Crates Management System', 'Bookly', 'Upper-UI', 'Delivery App', 'Weather App', 'Task Manager', 'Chat App'];
+    return names.join(', ');
+  },
+  contact: () => {
+    const contact = (window.portfolioData && window.portfolioData.personal_info && window.portfolioData.personal_info.contact)
+      || { email: 'dinamaher292@gmail.com', phone: '+20 1205748793' };
+    return `Email: ${contact.email} | Phone: ${contact.phone}`;
+  },
   joke: () => {
     const jokes = [
       'Why do programmers prefer dark mode? Because light attracts bugs! 🐛',
@@ -302,7 +315,7 @@ document.addEventListener('keydown', (e) => {
         const newInputLine = el(`
           <div class="terminal-input-line">
             <span class="prompt">visitor@portfolio:~$</span>
-            <input type="text" class="terminal-input" placeholder="Type a command..." />
+            <input type="text" id="terminalInput" class="terminal-input" placeholder="Type a command..." />
           </div>
         `);
         inputLine.parentNode.appendChild(newInputLine);
@@ -389,6 +402,9 @@ async function loadDataWithEffects() {
 
 // Modified loadData to accept data parameter
 async function loadDataWithData(data) {
+  // Keep the loaded data reachable for the terminal easter egg
+  window.portfolioData = data;
+
   // Personal Info
   document.getElementById('name').textContent = data.personal_info.name;
   document.getElementById('title').textContent = data.personal_info.title;
